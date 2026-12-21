@@ -26,6 +26,7 @@ fun FootballStoreRoot(viewModel: CatalogViewModel = hiltViewModel()) {
     var query by remember { mutableStateOf("") }
     var details by remember { mutableStateOf<Product?>(null) }
     val drawer = rememberDrawerState(DrawerValue.Closed)
+    val scope = rememberCoroutineScope()
     val visible = when (selected) {
         "Избранное" -> state.saved
         "Корзина" -> state.cart
@@ -42,7 +43,7 @@ fun FootballStoreRoot(viewModel: CatalogViewModel = hiltViewModel()) {
                     NavigationDrawerItem(
                         label = { Text(destination) },
                         selected = selected == destination,
-                        onClick = { selected = destination; query = ""; androidx.compose.runtime.rememberCoroutineScope().launch { drawer.close() } },
+                        onClick = { selected = destination; query = ""; scope.launch { drawer.close() } },
                         modifier = Modifier.padding(horizontal = 12.dp)
                     )
                 }
@@ -54,7 +55,7 @@ fun FootballStoreRoot(viewModel: CatalogViewModel = hiltViewModel()) {
                 TopAppBar(
                     title = { Text("FootballStore") },
                     navigationIcon = {
-                        IconButton(onClick = { /* drawer is opened below */ }) {
+                        IconButton(onClick = { scope.launch { drawer.open() } }) {
                             Icon(Icons.Default.Menu, contentDescription = "Меню")
                         }
                     },
