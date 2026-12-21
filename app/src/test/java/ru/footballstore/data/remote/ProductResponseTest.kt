@@ -23,4 +23,11 @@ class ProductResponseTest {
         assertEquals("Training Football", response.products.first().title)
         assertEquals(2190.0, response.products.first().price, 0.0)
     }
+    
+    @Test
+    fun parsesEmptyCatalog() {
+        val response = Gson().fromJson("""{"products": []}""", ProductResponse::class.java)
+        assertEquals(0, response.products.size)
+    }
 }
+
