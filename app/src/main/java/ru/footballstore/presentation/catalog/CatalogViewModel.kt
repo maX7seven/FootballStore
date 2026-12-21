@@ -12,10 +12,10 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import ru.footballstore.domain.model.Product
-import ru.footballstore.domain.repository.ProductRepository
 import ru.footballstore.domain.usecase.GetProductsUseCase
 import ru.footballstore.domain.usecase.ObserveSavedProductsUseCase
 import ru.footballstore.domain.usecase.SaveProductUseCase
+import ru.footballstore.domain.usecase.RemoveSavedProductUseCase
 
 data class CatalogUiState(
     val products: List<Product> = emptyList(),
@@ -30,7 +30,7 @@ class CatalogViewModel @Inject constructor(
     private val getProducts: GetProductsUseCase,
     observeSaved: ObserveSavedProductsUseCase,
     private val saveProduct: SaveProductUseCase,
-    private val repository: ProductRepository
+    private val removeSavedProduct: RemoveSavedProductUseCase
 ) : ViewModel() {
     private val products = MutableStateFlow<List<Product>>(emptyList())
     private val cart = MutableStateFlow<List<Product>>(emptyList())
@@ -66,7 +66,7 @@ class CatalogViewModel @Inject constructor(
     fun toggleSaved(product: Product) {
         viewModelScope.launch {
             if (saved.first().any { it.id == product.id }) {
-                repository.removeProduct(product.id)
+                removeSavedProduct(product.id)
             } else {
                 saveProduct(product)
             }
