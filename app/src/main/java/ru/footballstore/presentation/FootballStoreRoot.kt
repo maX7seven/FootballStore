@@ -94,10 +94,8 @@ fun FootballStoreRoot(viewModel: CatalogViewModel = hiltViewModel()) {
                     "Доставка" -> InfoPage("Доставка заказов осуществляется по указанному покупателем адресу.")
                     "Контакты" -> InfoPage("По вопросам заказа обратитесь в службу поддержки FootballStore.")
                     "Оформление" -> CheckoutPage(
-                        onConfirm = {
-                            viewModel.clearCart()
-                            selected = "Каталог"
-                        }
+                        onConfirm = { viewModel.clearCart() },
+                        onDone = { selected = "Каталог" }
                     )
                     "Корзина" -> {
                         Text("Корзина", style = MaterialTheme.typography.titleLarge)
@@ -203,7 +201,7 @@ private fun ProductCard(
                 contentScale = ContentScale.Crop
             )
             Text(product.title, style = MaterialTheme.typography.titleSmall, maxLines = 2)
-            Text("${product.price} ₽", style = MaterialTheme.typography.titleMedium)
+            Text(PriceFormatter.rubles(product.price), style = MaterialTheme.typography.titleMedium)
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 TextButton(onClick = onSave) { Text(if (saved) "★" else "☆") }
                 TextButton(onClick = onAdd) { Text("В корзину") }
@@ -218,7 +216,7 @@ private fun InfoPage(text: String) {
 }
 
 @Composable
-private fun CheckoutPage(onConfirm: () -> Unit) {
+private fun CheckoutPage(onConfirm: () -> Unit, onDone: () -> Unit) {
     var name by remember { mutableStateOf("") }
     var phone by remember { mutableStateOf("") }
     var address by remember { mutableStateOf("") }
@@ -241,6 +239,9 @@ private fun CheckoutPage(onConfirm: () -> Unit) {
         ) {
             Text("Подтвердить заказ")
         }
-        if (confirmed) Text("Заказ оформлен. Спасибо за покупку!")
+        if (confirmed) {
+            Text("Заказ оформлен. Спасибо за покупку!")
+            TextButton(onClick = onDone) { Text("Вернуться в каталог") }
+        }
     }
 }
