@@ -31,5 +31,14 @@ Retrofit загружает JSON по адресу:
 - `di` — настройка внедрения зависимостей.
 - `presentation` — Compose UI и ViewModel.
 
+## Проверка и сборка
+В корне проекта выполните:
+```bash
+gradle :app:testDebugUnitTest
+gradle :app:assembleDebug
+```
+
+GitHub Actions автоматически запускает тесты и сборку при push в `main`. После успешной сборки APK публикуется как artifact workflow.
+
 ## Сборка
 Откройте проект в Android Studio, дождитесь синхронизации Gradle и запустите конфигурацию `app` на устройстве или эмуляторе. Для сборки требуется JDK 17.
