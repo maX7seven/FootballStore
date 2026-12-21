@@ -10,6 +10,7 @@ import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -165,7 +166,8 @@ fun FootballStoreRoot(viewModel: CatalogViewModel = hiltViewModel()) {
                     AsyncImage(
                         model = product.imageUrl,
                         contentDescription = product.title,
-                        modifier = Modifier.fillMaxWidth().height(170.dp)
+                        modifier = Modifier.fillMaxWidth().height(170.dp),
+                        contentScale = ContentScale.Crop
                     )
                     Text(product.description)
                     Text(PriceFormatter.rubles(product.price), style = MaterialTheme.typography.titleMedium)
@@ -197,7 +199,8 @@ private fun ProductCard(
             AsyncImage(
                 model = product.imageUrl,
                 contentDescription = product.title,
-                modifier = Modifier.fillMaxWidth().height(120.dp)
+                modifier = Modifier.fillMaxWidth().height(120.dp),
+                contentScale = ContentScale.Crop
             )
             Text(product.title, style = MaterialTheme.typography.titleSmall, maxLines = 2)
             Text("${product.price} ₽", style = MaterialTheme.typography.titleMedium)
