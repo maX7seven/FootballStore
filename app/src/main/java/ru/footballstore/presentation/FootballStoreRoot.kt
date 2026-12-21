@@ -17,6 +17,7 @@ import coil.compose.AsyncImage
 import kotlinx.coroutines.launch
 import ru.footballstore.domain.model.Product
 import ru.footballstore.presentation.catalog.CatalogViewModel
+import ru.footballstore.domain.usecase.CartSummary
 
 private val destinations = listOf("Каталог", "Избранное", "Корзина", "О компании", "Доставка", "Контакты")
 
@@ -98,8 +99,8 @@ fun FootballStoreRoot(viewModel: CatalogViewModel = hiltViewModel()) {
                     )
                     "Корзина" -> {
                         Text("Корзина", style = MaterialTheme.typography.titleLarge)
-                        Text("Товаров: ${state.cart.size}")
-                        Text("Сумма: ${"%.2f".format(state.cart.sumOf { it.price })} ₽")
+                        Text("Товаров: ${CartSummary.itemCount(state.cart)}")
+                        Text("Сумма: ${PriceFormatter.rubles(CartSummary.totalPrice(state.cart))}")
                         if (state.cart.isEmpty()) {
                             Text("Корзина пока пуста.", modifier = Modifier.padding(16.dp))
                         } else {
