@@ -1,0 +1,60 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "title": "Match Pro FIFA Quality",
+      "description": "Профессиональный футбольный мяч для матчей и интенсивных тренировок. Размер 5.",
+      "price": 5490,
+      "thumbnail": "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=900&q=85"
+    },
+    {
+      "id": 2,
+      "title": "Training Classic Size 5",
+      "description": "Универсальный тренировочный мяч с износостойким покрытием для натурального и искусственного газона.",
+      "price": 2190,
+      "thumbnail": "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=900&q=85"
+    },
+    {
+      "id": 3,
+      "title": "Street Control",
+      "description": "Мяч для игры на уличных площадках. Прочная поверхность подходит для регулярного использования.",
+      "price": 1790,
+      "thumbnail": "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=900&q=85"
+    },
+    {
+      "id": 4,
+      "title": "Junior Start Size 4",
+      "description": "Лёгкий футбольный мяч четвёртого размера для юных игроков и тренировок в секции.",
+      "price": 1590,
+      "thumbnail": "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=900&q=85"
+    },
+    {
+      "id": 5,
+      "title": "Futsal Indoor",
+      "description": "Мяч для мини-футбола в зале с контролируемым отскоком и прочной камерой.",
+      "price": 2690,
+      "thumbnail": "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=900&q=85"
+    },
+    {
+      "id": 6,
+      "title": "Pro Match Elite",
+      "description": "Игровой мяч с термосшивкой панелей для стабильной формы и точности полёта.",
+      "price": 7290,
+      "thumbnail": "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=900&q=85"
+    },
+    {
+      "id": 7,
+      "title": "Training Light Size 4",
+      "description": "Мяч уменьшенного размера для технических упражнений и тренировок юниоров.",
+      "price": 1890,
+      "thumbnail": "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=900&q=85"
+    },
+    {
+      "id": 8,
+      "title": "Beach Football",
+      "description": "Мягкий мяч для любительской игры на песке и отдыха на открытом воздухе.",
+      "price": 1990,
+      "thumbnail": "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=900&q=85"
+    }
+  ]
+}
