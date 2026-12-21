@@ -18,6 +18,7 @@ import kotlinx.coroutines.launch
 import ru.footballstore.domain.model.Product
 import ru.footballstore.presentation.catalog.CatalogViewModel
 import ru.footballstore.domain.usecase.CartSummary
+import ru.footballstore.domain.usecase.ProductSearch
 
 private val destinations = listOf("Каталог", "Избранное", "Корзина", "О компании", "Доставка", "Контакты")
 
@@ -30,8 +31,7 @@ fun FootballStoreRoot(viewModel: CatalogViewModel = hiltViewModel()) {
     var details by remember { mutableStateOf<Product?>(null) }
     val drawer = rememberDrawerState(DrawerValue.Closed)
     val scope = rememberCoroutineScope()
-    val visible = (if (selected == "Избранное") state.saved else state.products)
-        .filter { it.title.contains(query, ignoreCase = true) }
+    val visible = ProductSearch.filter(if (selected == "Избранное") state.saved else state.products, query)
     val configuration = LocalConfiguration.current
     val columns = when {
         configuration.screenWidthDp >= 900 -> 4
