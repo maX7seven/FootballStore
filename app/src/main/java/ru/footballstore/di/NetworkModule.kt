@@ -16,16 +16,17 @@ import javax.inject.Singleton
 object NetworkModule {
     @Provides
     @Singleton
-    fun provideRetrofit(): Retrofit =
+    fun provideRetrofit(): Retrofit {
         val client = OkHttpClient.Builder()
             .connectTimeout(20, TimeUnit.SECONDS)
             .readTimeout(20, TimeUnit.SECONDS)
             .build()
-        Retrofit.Builder()
+        return Retrofit.Builder()
             .client(client)
             .baseUrl("https://raw.githubusercontent.com/maX7seven/FootballStore/main/")
             .addConverterFactory(GsonConverterFactory.create())
             .build()
+    }
 
     @Provides
     @Singleton
