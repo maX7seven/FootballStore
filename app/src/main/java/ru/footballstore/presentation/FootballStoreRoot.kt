@@ -17,6 +17,7 @@ import coil.compose.AsyncImage
 import kotlinx.coroutines.launch
 import ru.footballstore.domain.model.Product
 import ru.footballstore.presentation.catalog.CatalogViewModel
+import ru.footballstore.presentation.PriceFormatter
 import ru.footballstore.domain.usecase.CartSummary
 import ru.footballstore.domain.usecase.ProductSearch
 
@@ -107,7 +108,7 @@ fun FootballStoreRoot(viewModel: CatalogViewModel = hiltViewModel()) {
                             state.cart.forEach { product ->
                                 ListItem(
                                     headlineContent = { Text(product.title) },
-                                    supportingContent = { Text("${product.price} ₽") },
+                                    supportingContent = { Text(PriceFormatter.rubles(product.price)) },
                                     trailingContent = {
                                         TextButton(onClick = { viewModel.removeFromCart(product) }) {
                                             Text("Убрать")
@@ -167,7 +168,7 @@ fun FootballStoreRoot(viewModel: CatalogViewModel = hiltViewModel()) {
                         modifier = Modifier.fillMaxWidth().height(170.dp)
                     )
                     Text(product.description)
-                    Text("${product.price} ₽", style = MaterialTheme.typography.titleMedium)
+                    Text(PriceFormatter.rubles(product.price), style = MaterialTheme.typography.titleMedium)
                 }
             },
             confirmButton = {
